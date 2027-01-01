@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BIOGENESIS GPU: four kinds of artificial life</title>
+    <meta name="description" content="Slime-mold networks, Lenia organisms, reaction-diffusion patterns and particle life, running on your GPU in the browser." />
+    <meta name="theme-color" content="#0b0b0c" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header>
+      <h1>Biogenesis <span>GPU</span></h1>
+      <nav id="exhibits" aria-label="Exhibits"></nav>
+      <a href="https://github.com/yassinsolim/biogenesis-gpu-web">Source</a>
+    </header>
+
+    <main>
+      <section class="side" aria-label="Exhibit">
+        <div class="placard">
+          <h2 id="title"></h2>
+          <p id="subtitle"></p>
+        </div>
+        <div id="presets" class="list" role="group" aria-label="Presets"></div>
+        <p id="note" class="note"></p>
+        <div class="group">
+          <h3>Pointer</h3>
+          <div id="tools" class="segments" role="group" aria-label="Pointer tool"></div>
+          <p id="tool-hint" class="note"></p>
+        </div>
+        <div class="group">
+          <h3>Time</h3>
+          <div class="segments">
+            <button id="pause" type="button" aria-keyshortcuts="Space">Pause</button>
+            <button id="step" type="button" aria-keyshortcuts=".">Step</button>
+          </div>
+          <div id="speeds" class="segments" role="group" aria-label="Speed"></div>
+          <div class="segments">
+            <button id="reseed" type="button" aria-keyshortcuts="R">Reseed</button>
+            <button id="clear" type="button" aria-keyshortcuts="C">Clear</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage" aria-label="Plate">
+        <div id="plate">
+          <canvas id="view" aria-label="Live simulation. Click or drag to use the selected pointer tool."></canvas>
+          <div id="failure" role="alert" hidden>
+            <h2>The plate is dark</h2>
+            <p></p>
+          </div>
+        </div>
+        <dl>
+          <div><dt>Engine</dt><dd id="s-engine"></dd></div>
+          <div><dt id="s-unit">Agents</dt><dd id="s-population">0</dd></div>
+          <div><dt>Steps</dt><dd id="s-steps">0</dd></div>
+          <div><dt>Entropy</dt><dd id="s-entropy" title="How evenly the picture uses its brightness range">0%</dd></div>
+          <div><dt>Activity</dt><dd id="s-activity" title="Share of the picture that changed in the last quarter second">0%</dd></div>
+          <div><dt>FPS</dt><dd id="s-fps">0</dd></div>
+        </dl>
+      </section>
+
+      <section class="side" aria-label="Settings">
+        <div id="phase" class="group" hidden>
+          <h3>Parameter space</h3>
+          <div class="phase-frame">
+            <canvas id="phase-map" tabindex="0" role="application" aria-label="Feed and kill map. Click to pick a point, or use the arrow keys."></canvas>
+            <span class="axis-f">feed f</span>
+            <span class="axis-k">kill k</span>
+          </div>
+          <p class="note">Each point of this live map grows with its own rates. Left of the dashed line a second uniform state exists.</p>
+        </div>
+        <div id="forces" class="group" hidden>
+          <h3>Force matrix</h3>
+          <div id="matrix"></div>
+          <p class="note">Each row reacts to each column. Drag a cell up to attract or down to repel. A click adds 0.5.</p>
+          <button id="mutate" type="button" aria-keyshortcuts="M">Mutate Matrix</button>
+        </div>
+        <div class="group">
+          <h3>Parameters</h3>
+          <div id="params"></div>
+          <label id="count-field" class="field"><span id="count-label"></span><select id="count"></select></label>
+        </div>
+        <div class="group">
+          <h3>Colormap</h3>
+          <div id="themes" class="list" role="group" aria-label="Colormap"></div>
+        </div>
+        <div class="segments">
+          <button id="share" type="button">Copy link</button>
+          <button id="export" type="button" aria-keyshortcuts="S">Export 4K PNG</button>
+        </div>
+        <p id="message" class="note" role="status"></p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
